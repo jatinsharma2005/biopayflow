@@ -15,7 +15,7 @@ import {
   CheckCircle, 
   Clock,
   Fingerprint,
-  User,
+  User as UserIcon,
   Loader2,
   CreditCard
 } from 'lucide-react';
@@ -481,7 +481,7 @@ export default function MerchantPortal() {
                       <td className="py-4 px-4">
                         <div className="flex items-center space-x-3">
                           <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
-                            <User className="w-4 h-4 text-primary" />
+                            <UserIcon className="w-4 h-4 text-primary" />
                           </div>
                           <div>
                             <p className="font-medium">Customer</p>
