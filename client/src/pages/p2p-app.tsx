@@ -13,7 +13,7 @@ import {
   Settings, 
   Wifi, 
   Battery,
-  User,
+  User as UserIcon,
   Fingerprint
 } from 'lucide-react';
 import { PaymentModal } from '@/components/payment-modal';
@@ -166,7 +166,7 @@ export default function P2PApp() {
           <p className="text-muted-foreground">{user?.username}</p>
         </div>
         <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-          <User className="w-6 h-6 text-primary" />
+          <UserIcon className="w-6 h-6 text-primary" />
         </div>
       </div>
 
