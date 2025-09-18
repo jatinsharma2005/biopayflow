@@ -140,6 +140,10 @@ export class MemStorage implements IStorage {
       ...insertUser,
       id,
       balance: insertUser.balance || "0.00",
+      fingerprintId: insertUser.fingerprintId || null,
+      faceId: insertUser.faceId || null,
+      biometricEnabled: insertUser.biometricEnabled ?? false,
+      twoFactorEnabled: insertUser.twoFactorEnabled ?? false,
       createdAt: new Date(),
     };
     this.users.set(id, user);
@@ -173,6 +177,7 @@ export class MemStorage implements IStorage {
       ...insertMerchant,
       id,
       balance: insertMerchant.balance || "0.00",
+      businessType: insertMerchant.businessType || null,
       createdAt: new Date(),
     };
     this.merchants.set(id, merchant);
@@ -197,6 +202,14 @@ export class MemStorage implements IStorage {
     const transaction: Transaction = {
       ...insertTransaction,
       id,
+      status: insertTransaction.status || "pending",
+      fromUserId: insertTransaction.fromUserId || null,
+      toUserId: insertTransaction.toUserId || null,
+      merchantId: insertTransaction.merchantId || null,
+      description: insertTransaction.description || null,
+      biometricAuth: insertTransaction.biometricAuth ?? null,
+      riskScore: insertTransaction.riskScore || null,
+      requiresFaceAuth: insertTransaction.requiresFaceAuth ?? false,
       createdAt: new Date(),
       completedAt: null,
     };
@@ -237,6 +250,8 @@ export class MemStorage implements IStorage {
     const request: PaymentRequest = {
       ...insertRequest,
       id,
+      description: insertRequest.description || null,
+      status: insertRequest.status || "pending",
       createdAt: new Date(),
       expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000), // Expire after 24 hours
     };
@@ -264,6 +279,10 @@ export class MemStorage implements IStorage {
     const notification: Notification = {
       ...insertNotification,
       id,
+      userId: insertNotification.userId || null,
+      merchantId: insertNotification.merchantId || null,
+      data: insertNotification.data || null,
+      isRead: insertNotification.isRead ?? false,
       createdAt: new Date(),
     };
     this.notifications.set(id, notification);
