@@ -17,7 +17,14 @@ import {
   Fingerprint,
   User as UserIcon,
   Loader2,
-  CreditCard
+  CreditCard,
+  BarChart3,
+  DollarSign,
+  Activity,
+  Shield,
+  AlertCircle,
+  Zap,
+  ArrowRight
 } from 'lucide-react';
 import { useWebSocket } from '@/hooks/use-websocket';
 import { useToast } from '@/hooks/use-toast';
@@ -261,24 +268,47 @@ export default function MerchantPortal() {
   };
 
   return (
-    <div className="min-h-screen bg-muted/30">
-      {/* Navigation Header */}
-      <nav className="bg-card shadow-sm border-b">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-background dark:via-muted/30 dark:to-card/20">
+      {/* Enhanced Navigation Header */}
+      <nav className="bg-card/95 backdrop-blur-md shadow-lg border-b border-border/50">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center">
-              <Store className="w-8 h-8 text-primary mr-3" />
-              <h1 className="text-2xl font-bold">BiPay Merchant</h1>
-            </div>
+          <div className="flex justify-between items-center h-20">
             <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="icon" data-testid="button-notifications">
-                <Bell className="w-5 h-5" />
-              </Button>
-              <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
-                  <Store className="w-4 h-4 text-primary" />
+              <div className="w-12 h-12 bg-gradient-to-br from-primary to-purple-600 rounded-2xl flex items-center justify-center">
+                <Store className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-black text-gradient">BiPay Business</h1>
+                <p className="text-sm text-muted-foreground">Merchant Dashboard</p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-6">
+              {/* Balance Display */}
+              <div className="hidden md:flex items-center space-x-3 glass-morphism rounded-2xl px-4 py-2">
+                <div className="w-8 h-8 bg-success/20 rounded-xl flex items-center justify-center">
+                  <DollarSign className="w-4 h-4 text-success" />
                 </div>
-                <span className="text-sm font-medium">{currentMerchant.businessName}</span>
+                <div>
+                  <p className="text-xs text-muted-foreground">Balance</p>
+                  <p className="font-bold text-success">₹{parseFloat(currentMerchant.balance).toLocaleString()}</p>
+                </div>
+              </div>
+              
+              {/* Notifications */}
+              <Button variant="ghost" size="icon" className="relative" data-testid="button-notifications">
+                <Bell className="w-5 h-5" />
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-destructive rounded-full animate-pulse" />
+              </Button>
+              
+              {/* Business Profile */}
+              <div className="flex items-center space-x-3 glass-morphism rounded-2xl px-4 py-2">
+                <div className="w-10 h-10 bg-gradient-to-br from-primary/20 to-purple-500/10 rounded-xl flex items-center justify-center">
+                  <Store className="w-5 h-5 text-primary" />
+                </div>
+                <div className="hidden sm:block">
+                  <p className="font-bold text-foreground">{currentMerchant.businessName}</p>
+                  <p className="text-xs text-muted-foreground">{currentMerchant.businessType}</p>
+                </div>
               </div>
             </div>
           </div>
@@ -287,107 +317,157 @@ export default function MerchantPortal() {
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 py-8">
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <Card className="hover:shadow-md transition-shadow">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
+        {/* Enhanced Stats Dashboard */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"
+        >
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }}>
+            <Card className="merchant-card group cursor-pointer">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <TrendingUp className="w-7 h-7 text-white" />
+                  </div>
+                  <div className="text-right">
+                    <div className="status-indicator status-completed">
+                      <ArrowRight className="w-3 h-3" />
+                      +12%
+                    </div>
+                  </div>
+                </div>
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">Today's Sales</p>
-                  <p className="text-3xl font-bold" data-testid="text-todays-sales">
+                  <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Today's Sales</p>
+                  <p className="text-4xl font-black text-foreground" data-testid="text-todays-sales">
                     ₹{stats.todaySales.toLocaleString()}
                   </p>
+                  <p className="text-sm text-success font-medium mt-2">Higher than yesterday</p>
                 </div>
-                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center">
-                  <TrendingUp className="w-6 h-6 text-blue-600" />
-                </div>
-              </div>
-              <p className="text-sm text-green-600 mt-2">+12% from yesterday</p>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          </motion.div>
 
-          <Card className="hover:shadow-md transition-shadow">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }}>
+            <Card className="merchant-card group cursor-pointer">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <Activity className="w-7 h-7 text-white" />
+                  </div>
+                  <div className="text-right">
+                    <div className="status-indicator status-completed">
+                      <ArrowRight className="w-3 h-3" />
+                      +8%
+                    </div>
+                  </div>
+                </div>
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">Transactions</p>
-                  <p className="text-3xl font-bold" data-testid="text-transaction-count">
+                  <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Transactions</p>
+                  <p className="text-4xl font-black text-foreground" data-testid="text-transaction-count">
                     {stats.transactionCount}
                   </p>
+                  <p className="text-sm text-success font-medium mt-2">Active payment flow</p>
                 </div>
-                <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center">
-                  <RefreshCw className="w-6 h-6 text-green-600" />
-                </div>
-              </div>
-              <p className="text-sm text-green-600 mt-2">+8% from yesterday</p>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          </motion.div>
 
-          <Card className="hover:shadow-md transition-shadow">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 }}>
+            <Card className="merchant-card group cursor-pointer">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <Clock className="w-7 h-7 text-white" />
+                  </div>
+                  <div className="text-right">
+                    <div className={`status-indicator ${
+                      stats.pendingAmount > 0 ? 'status-pending' : 'status-completed'
+                    }`}>
+                      {stats.pendingAmount > 0 ? <Clock className="w-3 h-3" /> : <CheckCircle className="w-3 h-3" />}
+                      {transactions.filter(t => t.status === 'pending').length}
+                    </div>
+                  </div>
+                </div>
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">Pending</p>
-                  <p className="text-3xl font-bold" data-testid="text-pending-amount">
+                  <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Pending Amount</p>
+                  <p className="text-4xl font-black text-foreground" data-testid="text-pending-amount">
                     ₹{stats.pendingAmount.toLocaleString()}
                   </p>
+                  <p className="text-sm text-warning font-medium mt-2">Awaiting completion</p>
                 </div>
-                <div className="w-12 h-12 bg-yellow-100 dark:bg-yellow-900/30 rounded-xl flex items-center justify-center">
-                  <Clock className="w-6 h-6 text-yellow-600" />
-                </div>
-              </div>
-              <p className="text-sm text-muted-foreground mt-2">
-                {transactions.filter(t => t.status === 'pending').length} pending payments
-              </p>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          </motion.div>
 
-          <Card className="hover:shadow-md transition-shadow">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4 }}>
+            <Card className="merchant-card group cursor-pointer">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-14 h-14 bg-gradient-to-br from-purple-500 to-violet-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <Shield className="w-7 h-7 text-white" />
+                  </div>
+                  <div className="text-right">
+                    <div className="status-indicator status-completed">
+                      <CheckCircle className="w-3 h-3" />
+                      Excellent
+                    </div>
+                  </div>
+                </div>
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">Success Rate</p>
-                  <p className="text-3xl font-bold" data-testid="text-success-rate">
+                  <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Success Rate</p>
+                  <p className="text-4xl font-black text-foreground" data-testid="text-success-rate">
                     {stats.successRate.toFixed(1)}%
                   </p>
+                  <p className="text-sm text-success font-medium mt-2">Reliable payments</p>
                 </div>
-                <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center">
-                  <CheckCircle className="w-6 h-6 text-purple-600" />
-                </div>
-              </div>
-              <p className="text-sm text-green-600 mt-2">Excellent performance</p>
-            </CardContent>
-          </Card>
-        </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </motion.div>
 
-        {/* Main Actions */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
-          {/* Accept Payment Panel */}
+        {/* Enhanced Main Actions */}
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8"
+        >
+          {/* Enhanced Accept Payment Panel */}
           <div className="lg:col-span-2">
-            <Card>
-              <CardHeader>
-                <CardTitle>Accept Payment</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Card className="merchant-card">
+              <CardHeader className="pb-4">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-gradient-to-br from-primary to-purple-600 rounded-xl flex items-center justify-center">
+                    <CreditCard className="w-5 h-5 text-white" />
+                  </div>
                   <div>
-                    <Label htmlFor="amount">Amount (₹)</Label>
+                    <CardTitle className="text-xl font-bold text-foreground">Payment Terminal</CardTitle>
+                    <p className="text-sm text-muted-foreground">Secure BiPay transaction processing</p>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="amount" className="text-sm font-semibold text-foreground uppercase tracking-wide">Amount (₹)</Label>
                     <Input
                       id="amount"
                       type="number"
                       placeholder="0.00"
-                      className="text-2xl font-semibold"
+                      className="text-3xl font-black h-16 border-2 rounded-xl focus:border-primary transition-colors"
                       value={paymentAmount}
                       onChange={(e) => setPaymentAmount(e.target.value)}
                       disabled={paymentState !== 'idle'}
                       data-testid="input-payment-amount"
                     />
                   </div>
-                  <div>
-                    <Label htmlFor="description">Description</Label>
+                  <div className="space-y-2">
+                    <Label htmlFor="description" className="text-sm font-semibold text-foreground uppercase tracking-wide">Description</Label>
                     <Input
                       id="description"
                       placeholder="Item description (optional)"
+                      className="h-16 border-2 rounded-xl focus:border-primary transition-colors"
                       value={paymentDescription}
                       onChange={(e) => setPaymentDescription(e.target.value)}
                       disabled={paymentState !== 'idle'}
@@ -396,119 +476,165 @@ export default function MerchantPortal() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-4 gap-3">
-                  {quickAmounts.map((amount) => (
-                    <Button
-                      key={amount}
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setPaymentAmount(amount)}
-                      disabled={paymentState !== 'idle'}
-                      data-testid={`button-quick-amount-${amount}`}
-                    >
-                      ₹{amount}
-                    </Button>
-                  ))}
+                {/* Enhanced Quick Amount Buttons */}
+                <div>
+                  <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">Quick Amounts</p>
+                  <div className="grid grid-cols-4 gap-3">
+                    {quickAmounts.map((amount) => (
+                      <Button
+                        key={amount}
+                        variant="outline"
+                        size="lg"
+                        onClick={() => setPaymentAmount(amount)}
+                        disabled={paymentState !== 'idle'}
+                        className={`h-14 rounded-xl font-bold transition-all ${
+                          paymentAmount === amount 
+                            ? 'border-primary bg-primary/10 text-primary' 
+                            : 'hover:border-primary/50 hover:bg-primary/5'
+                        }`}
+                        data-testid={`button-quick-amount-${amount}`}
+                      >
+                        ₹{amount}
+                      </Button>
+                    ))}
+                  </div>
                 </div>
 
+                {/* Enhanced Accept Payment Button */}
                 <Button
                   onClick={handleAcceptPayment}
-                  className="w-full"
-                  size="lg"
+                  className="btn-primary w-full h-16 text-lg font-bold rounded-2xl"
                   disabled={paymentState !== 'idle' || !paymentAmount}
                   data-testid="button-accept-payment"
                 >
                   {initiatePaymentMutation.isPending ? (
                     <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Processing...
+                      <Loader2 className="w-6 h-6 mr-3 animate-spin" />
+                      Initiating Payment...
                     </>
                   ) : (
-                    'Accept Payment with BiPay'
+                    <>
+                      <Zap className="w-5 h-5 mr-3" />
+                      Accept Payment with BiPay
+                    </>
                   )}
                 </Button>
               </CardContent>
             </Card>
           </div>
 
-          {/* Payment Status Panel */}
+          {/* Enhanced Payment Status Panel */}
           <div>
-            <Card>
-              <CardHeader>
-                <CardTitle>Payment Status</CardTitle>
+            <Card className="merchant-card">
+              <CardHeader className="pb-4">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
+                    <Activity className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-xl font-bold text-foreground">Transaction Status</CardTitle>
+                    <p className="text-sm text-muted-foreground">Real-time payment tracking</p>
+                  </div>
+                </div>
               </CardHeader>
               <CardContent>
                 {renderPaymentStatus()}
               </CardContent>
             </Card>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Recent Transactions */}
-        <Card>
-          <CardHeader>
-            <div className="flex justify-between items-center">
-              <CardTitle>Recent Transactions</CardTitle>
-              <Button variant="ghost" size="sm" data-testid="button-view-all-transactions">
-                View All
-              </Button>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead>
-                  <tr className="border-b">
-                    <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Time</th>
-                    <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Customer</th>
-                    <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Amount</th>
-                    <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y">
-                  {transactions.slice(0, 5).map((transaction) => (
-                    <tr key={transaction.id} data-testid={`row-transaction-${transaction.id}`}>
-                      <td className="py-4 px-4">
-                        <div>
-                          <p className="font-medium">
-                            {new Date(transaction.createdAt!).toLocaleTimeString()}
-                          </p>
-                          <p className="text-sm text-muted-foreground">
-                            {new Date(transaction.createdAt!).toLocaleDateString()}
-                          </p>
+        {/* Enhanced Recent Transactions */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7 }}
+        >
+          <Card className="merchant-card">
+            <CardHeader className="pb-6">
+              <div className="flex justify-between items-center">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
+                    <BarChart3 className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-xl font-bold text-foreground">Transaction History</CardTitle>
+                    <p className="text-sm text-muted-foreground">Latest payment activities</p>
+                  </div>
+                </div>
+                <Button variant="outline" size="sm" className="border-gradient" data-testid="button-view-all-transactions">
+                  View All
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {transactions.slice(0, 5).map((transaction, index) => (
+                  <motion.div
+                    key={transaction.id}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.8 + index * 0.1 }}
+                    className="transaction-card p-4"
+                    data-testid={`row-transaction-${transaction.id}`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-4">
+                        {/* Customer Avatar */}
+                        <div className="w-12 h-12 bg-gradient-to-br from-primary/20 to-purple-500/10 rounded-2xl flex items-center justify-center">
+                          <UserIcon className="w-6 h-6 text-primary" />
                         </div>
-                      </td>
-                      <td className="py-4 px-4">
-                        <div className="flex items-center space-x-3">
-                          <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
-                            <UserIcon className="w-4 h-4 text-primary" />
+                        
+                        {/* Transaction Info */}
+                        <div className="space-y-1">
+                          <div className="flex items-center space-x-2">
+                            <p className="font-bold text-foreground">Customer Payment</p>
+                            <div className="w-1 h-1 bg-muted-foreground rounded-full" />
+                            <p className="text-sm text-muted-foreground font-mono">
+                              ID: *****{Math.random().toString().substr(2, 4)}
+                            </p>
                           </div>
-                          <div>
-                            <p className="font-medium">Customer</p>
-                            <p className="text-sm text-muted-foreground">
-                              BiPay ID: *****{Math.random().toString().substr(2, 4)}
+                          <div className="flex items-center space-x-2">
+                            <Clock className="w-3 h-3 text-muted-foreground" />
+                            <p className="text-xs text-muted-foreground">
+                              {new Date(transaction.createdAt!).toLocaleString()}
                             </p>
                           </div>
                         </div>
-                      </td>
-                      <td className="py-4 px-4 font-semibold text-green-600">
-                        ₹{parseFloat(transaction.amount).toLocaleString()}
-                      </td>
-                      <td className="py-4 px-4">
-                        <Badge 
-                          variant={transaction.status === 'completed' ? 'default' : 'secondary'}
-                          data-testid={`badge-status-${transaction.id}`}
-                        >
+                      </div>
+                      
+                      {/* Amount and Status */}
+                      <div className="text-right space-y-2">
+                        <p className="text-2xl font-black text-success">
+                          +₹{parseFloat(transaction.amount).toLocaleString()}
+                        </p>
+                        <div className={`status-indicator ${
+                          transaction.status === 'completed' ? 'status-completed' : 
+                          transaction.status === 'pending' ? 'status-pending' : 'status-failed'
+                        }`} data-testid={`badge-status-${transaction.id}`}>
+                          {transaction.status === 'completed' && <CheckCircle className="w-3 h-3" />}
+                          {transaction.status === 'pending' && <Clock className="w-3 h-3" />}
+                          {transaction.status === 'failed' && <AlertCircle className="w-3 h-3" />}
                           {transaction.status}
-                        </Badge>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </CardContent>
-        </Card>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+              
+              {transactions.length === 0 && (
+                <div className="text-center py-12">
+                  <div className="w-16 h-16 bg-muted/50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <BarChart3 className="w-8 h-8 text-muted-foreground" />
+                  </div>
+                  <p className="text-muted-foreground font-medium">No transactions yet</p>
+                  <p className="text-sm text-muted-foreground">Start accepting payments to see your transaction history</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </motion.div>
       </div>
     </div>
   );

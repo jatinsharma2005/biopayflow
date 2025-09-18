@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Merchant, type InsertMerchant, type Transaction, type InsertTransaction, type PaymentRequest, type InsertPaymentRequest, type Notification, type InsertNotification } from "@shared/schema";
+import { type User, type InsertUser, type Merchant, type InsertMerchant, type Transaction, type InsertTransaction, type PaymentRequest, type InsertPaymentRequest, type Notification, type InsertNotification, type Product, type InsertProduct, type Cart, type InsertCart, type CartItem, type InsertCartItem } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
