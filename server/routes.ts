@@ -38,12 +38,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
     ws.on('close', () => {
       // Remove client from map
-      for (const [clientId, client] of clients.entries()) {
+      clients.forEach((client, clientId) => {
         if (client === ws) {
           clients.delete(clientId);
-          break;
         }
-      }
+      });
     });
   });
 

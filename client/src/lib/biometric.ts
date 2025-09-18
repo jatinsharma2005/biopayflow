@@ -33,7 +33,7 @@ class BiometricManager {
       );
 
       const publicKeyBuffer = await window.crypto.subtle.exportKey("spki", keyPair.publicKey);
-      const publicKeyBase64 = btoa(String.fromCharCode(...new Uint8Array(publicKeyBuffer)));
+      const publicKeyBase64 = btoa(String.fromCharCode.apply(null, Array.from(new Uint8Array(publicKeyBuffer))));
 
       const credential: BiometricCredential = {
         id: `fp_${userId}_${Date.now()}`,
@@ -127,7 +127,7 @@ class BiometricManager {
   generateChallenge(): string {
     const array = new Uint8Array(32);
     window.crypto.getRandomValues(array);
-    return btoa(String.fromCharCode(...array));
+    return btoa(String.fromCharCode.apply(null, Array.from(array)));
   }
 
   async simulateDeviceAuth(): Promise<{ fingerprint: boolean; face?: boolean }> {
